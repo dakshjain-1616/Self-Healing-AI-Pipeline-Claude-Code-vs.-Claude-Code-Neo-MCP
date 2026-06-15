@@ -217,3 +217,12 @@ Without Neo MCP, the workflow focuses on building an agent.
 With Neo MCP, the workflow focuses on building a reliable AI system.
 
 For teams operating production AI workloads, that distinction matters far more than the number of lines of code generated.
+
+---
+
+# Try Neo
+
+- 🌐 **Website:** [heyneo.com](https://heyneo.com)
+- 📚 **Neo MCP docs:** [docs.heyneo.com/neo-mcp](https://docs.heyneo.com/neo-mcp)
+- 🧩 **VS Code extension:** [marketplace.visualstudio.com → NeoResearchInc.heyneo](https://marketplace.visualstudio.com/items?itemName=NeoResearchInc.heyneo)
+- ▶️ **Cursor extension:** [marketplace.cursorapi.com → NeoResearchInc.heyneo](https://marketplace.cursorapi.com/items/?itemName=NeoResearchInc.heyneo)
