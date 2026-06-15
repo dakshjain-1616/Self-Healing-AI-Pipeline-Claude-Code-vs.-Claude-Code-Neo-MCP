@@ -2,12 +2,21 @@
 
 A side-by-side benchmark of two ways to build a **production-grade self-healing AI
 agent**: one written with **Claude Code** alone, and one written with **Claude Code +
-[Neo MCP](https://heyneo.so)**. Both solve the same compound task — *search for customer
+[Neo MCP](https://heyneo.com)**. Both solve the same compound task — *search for customer
 data, calculate the average lifetime value from the database, and write an output file* —
 against a deliberately flaky tool environment. The interesting result isn't the code; it's
 how differently the two systems approach **failure recovery**.
 
 > 📖 Read the write-up: **[BLOG.md](BLOG.md)**
+
+## Get Neo
+
+| | |
+|---|---|
+| 🌐 Website | **[heyneo.com](https://heyneo.com)** |
+| 📚 Neo MCP docs | **[docs.heyneo.com/neo-mcp](https://docs.heyneo.com/neo-mcp)** |
+| 🧩 VS Code extension | **[marketplace.visualstudio.com → NeoResearchInc.heyneo](https://marketplace.visualstudio.com/items?itemName=NeoResearchInc.heyneo)** |
+| ▶️ Cursor extension | **[marketplace.cursorapi.com → NeoResearchInc.heyneo](https://marketplace.cursorapi.com/items/?itemName=NeoResearchInc.heyneo)** |
 
 ![Anatomy of a tool failure: Claude Code blindly retries the same call, while Claude Code + Neo MCP classifies the failure, repairs arguments, retries, verifies, and records the recovery path](assets/01-tool-failure-flow.svg)
 
