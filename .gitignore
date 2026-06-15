@@ -1,0 +1,49 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+*.egg
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---- Testing / coverage ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.cache/
+coverage.xml
+*.cover
+
+# ---- Secrets / environment ----
+.env
+.env.*
+!.env.example
+*.key
+secrets.*
+
+# ---- Generated run artifacts ----
+neo-mcp/outputs/*
+!neo-mcp/outputs/.gitkeep
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Claude Code local settings (keep shared, ignore personal) ----
+**/.claude/settings.local.json

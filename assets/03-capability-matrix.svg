@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 620" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" role="img" aria-label="Production readiness comparison matrix between Claude Code and Claude Code plus Neo MCP">
+  <defs>
+    <style>
+      .title{font-size:30px;font-weight:800;fill:#0f172a}
+      .sub{font-size:15px;fill:#64748b}
+      .hd{font-size:16px;font-weight:800}
+      .cap{font-size:16px;font-weight:600;fill:#1e293b}
+      .pill{font-size:13.5px;font-weight:700}
+    </style>
+    <symbol id="ok" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#059669"/><path d="M7 13.5 L11 17.5 L19 8.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="no" viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#ef4444"/><path d="M8 8 L18 18 M18 8 L8 18" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  </defs>
+
+  <rect width="1060" height="620" fill="#f8fafc"/>
+  <text x="530" y="48" text-anchor="middle" class="title">Production Readiness Comparison</text>
+  <text x="530" y="76" text-anchor="middle" class="sub">Same task, two operating levels &#8212; agent vs. reliable AI system</text>
+
+  <!-- table frame -->
+  <rect x="50" y="104" width="960" height="476" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- column header band -->
+  <rect x="50" y="104" width="960" height="48" rx="16" fill="#f1f5f9"/>
+  <rect x="50" y="136" width="960" height="16" fill="#f1f5f9"/>
+  <text x="78" y="135" class="hd" fill="#334155">Capability</text>
+  <text x="700" y="135" text-anchor="middle" class="hd" fill="#b45309">Claude Code</text>
+  <text x="905" y="135" text-anchor="middle" class="hd" fill="#4338ca">Claude Code + Neo MCP</text>
+
+  <!-- vertical separators -->
+  <line x1="610" y1="104" x2="610" y2="580" stroke="#eef2f6" stroke-width="1"/>
+  <line x1="800" y1="104" x2="800" y2="580" stroke="#eef2f6" stroke-width="1"/>
+
+  <!-- rows: stripes -->
+  <g>
+    <rect x="50" y="200" width="960" height="48" fill="#fbfcfe"/>
+    <rect x="50" y="296" width="960" height="48" fill="#fbfcfe"/>
+    <rect x="50" y="392" width="960" height="48" fill="#fbfcfe"/>
+    <rect x="50" y="488" width="960" height="48" fill="#fbfcfe"/>
+  </g>
+
+  <!-- helper pills via groups -->
+  <!-- Row 1 y=152..200 center 176 -->
+  <text x="78" y="182" class="cap">Functional agent</text>
+  <use href="#ok" x="687" y="163" width="26" height="26"/>
+  <use href="#ok" x="892" y="163" width="26" height="26"/>
+
+  <!-- Row 2 center 224 -->
+  <text x="78" y="230" class="cap">Retry handling</text>
+  <use href="#ok" x="687" y="211" width="26" height="26"/>
+  <use href="#ok" x="892" y="211" width="26" height="26"/>
+
+  <!-- Row 3 center 272 -->
+  <text x="78" y="278" class="cap">Failure classification</text>
+  <rect x="635" y="258" width="130" height="28" rx="14" fill="#fef3c7"/><text x="700" y="277" text-anchor="middle" class="pill" fill="#b45309">Limited</text>
+  <rect x="820" y="258" width="170" height="28" rx="14" fill="#dcfce7"/><text x="905" y="277" text-anchor="middle" class="pill" fill="#15803d">Comprehensive</text>
+
+  <!-- Row 4 center 320 -->
+  <text x="78" y="326" class="cap">Recovery orchestration</text>
+  <rect x="650" y="306" width="100" height="28" rx="14" fill="#fef3c7"/><text x="700" y="325" text-anchor="middle" class="pill" fill="#b45309">Basic</text>
+  <rect x="835" y="306" width="140" height="28" rx="14" fill="#dcfce7"/><text x="905" y="325" text-anchor="middle" class="pill" fill="#15803d">Advanced</text>
+
+  <!-- Row 5 center 368 -->
+  <text x="78" y="374" class="cap">Argument repair</text>
+  <use href="#no" x="687" y="355" width="26" height="26"/>
+  <use href="#ok" x="892" y="355" width="26" height="26"/>
+
+  <!-- Row 6 center 416 -->
+  <text x="78" y="422" class="cap">Structured observability</text>
+  <rect x="648" y="402" width="104" height="28" rx="14" fill="#fef3c7"/><text x="700" y="421" text-anchor="middle" class="pill" fill="#b45309">Partial</text>
+  <rect x="838" y="402" width="134" height="28" rx="14" fill="#dcfce7"/><text x="905" y="421" text-anchor="middle" class="pill" fill="#15803d">Built-in</text>
+
+  <!-- Row 7 center 464 -->
+  <text x="78" y="470" class="cap">Pluggable planning engines</text>
+  <use href="#no" x="687" y="451" width="26" height="26"/>
+  <use href="#ok" x="892" y="451" width="26" height="26"/>
+
+  <!-- Row 8 center 512 -->
+  <text x="78" y="518" class="cap">Testing maturity</text>
+  <rect x="650" y="498" width="100" height="28" rx="14" fill="#fef3c7"/><text x="700" y="517" text-anchor="middle" class="pill" fill="#b45309">Basic</text>
+  <rect x="833" y="498" width="144" height="28" rx="14" fill="#dcfce7"/><text x="905" y="517" text-anchor="middle" class="pill" fill="#15803d">Extensive</text>
+
+  <!-- Row 9 center 560 -->
+  <text x="78" y="566" class="cap">Enterprise maintainability</text>
+  <rect x="643" y="546" width="114" height="28" rx="14" fill="#fef3c7"/><text x="700" y="565" text-anchor="middle" class="pill" fill="#b45309">Moderate</text>
+  <rect x="868" y="546" width="74" height="28" rx="14" fill="#dcfce7"/><text x="905" y="565" text-anchor="middle" class="pill" fill="#15803d">High</text>
+</svg>

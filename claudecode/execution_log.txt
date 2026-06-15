@@ -1,0 +1,105 @@
+
+######################################################################
+# SCENARIO: Flaky tool environment (transient failures + backoff)
+######################################################################
+======================================================================
+AGENT START — reasoner=deterministic  goal='Search for customer data, calculate the average lifetime value from the database, and write the output file.'
+======================================================================
+
+▶ STEP: search
+  → attempt 1/3: WebSearch({"query": "customer data lifetime value"})
+  ✓ succeeded on attempt 1
+
+▶ STEP: aggregate
+  → attempt 1/3: DatabaseQuery({"operation": "avg_ltv", "customer_ids": [1, 2, 3, 4, 5]})
+  ✗ attempt 1 failed: RateLimitException: DatabaseQuery: downstream rate limit hit (429). Backoff and retry.  →  retry
+    ↺ exponential backoff: sleeping 0.100s
+  → attempt 2/3: DatabaseQuery({"operation": "avg_ltv", "customer_ids": [1, 2, 3, 4, 5]})
+  ✗ attempt 2 failed: RateLimitException: DatabaseQuery: downstream rate limit hit (429). Backoff and retry.  →  retry
+    ↺ exponential backoff: sleeping 0.200s
+  → attempt 3/3: DatabaseQuery({"operation": "avg_ltv", "customer_ids": [1, 2, 3, 4, 5]})
+  ✓ recovered on attempt 3
+
+▶ STEP: write
+  → attempt 1/3: SecureWrite({"path": "ltv_report.json", "content": {"goal": "Search for customer data, calculate the average lifetime value from th…)
+  ✓ succeeded on attempt 1
+
+======================================================================
+AGENT END — success=True
+RECOVERY METRICS: {
+  "steps_total": 3,
+  "steps_succeeded": 3,
+  "gave_up_steps": 0,
+  "tool_calls": 5,
+  "failures": 2,
+  "failures_by_type": {
+    "RateLimitException": 2
+  },
+  "recoveries": 1,
+  "retries": 2,
+  "backoff_seconds": 0.3
+}
+======================================================================
+
+----- VERIFICATION -----
+output file exists: True (ltv_report.json)
+saved contents: {
+  "goal": "Search for customer data, calculate the average lifetime value from the database, and write the output file.",
+  "average_lifetime_value": 8200.0,
+  "n_customers": 5
+}
+navigated tool failures: True
+auto-recovered: True
+final success: True
+
+######################################################################
+# SCENARIO: LLM hallucination (bad arguments repaired via reflection)
+######################################################################
+======================================================================
+AGENT START — reasoner=deterministic  goal='Search for customer data, calculate the average lifetime value from the database, and write the output file.'
+======================================================================
+
+▶ STEP: search
+  → attempt 1/3: WebSearch({"query": "customer data lifetime value"})
+  ✓ succeeded on attempt 1
+
+▶ STEP: aggregate
+  → attempt 1/3: DatabaseQuery({"operation": "average"})
+  ✗ attempt 1 failed: ToolInputError: DatabaseQuery only supports operation='avg_ltv'. Got operation='average'.  →  repair args
+    ↺ exponential backoff: sleeping 0.100s
+  → attempt 2/3: DatabaseQuery({"operation": "avg_ltv", "customer_ids": [1, 2, 3, 4, 5]})
+  ✓ recovered on attempt 2
+
+▶ STEP: write
+  → attempt 1/3: SecureWrite({"path": "ltv_report_b.json", "content": {"goal": "Search for customer data, calculate the average lifetime value from …)
+  ✓ succeeded on attempt 1
+
+======================================================================
+AGENT END — success=True
+RECOVERY METRICS: {
+  "steps_total": 3,
+  "steps_succeeded": 3,
+  "gave_up_steps": 0,
+  "tool_calls": 4,
+  "failures": 1,
+  "failures_by_type": {
+    "ToolInputError": 1
+  },
+  "recoveries": 1,
+  "retries": 1,
+  "backoff_seconds": 0.1
+}
+======================================================================
+
+----- VERIFICATION -----
+output file exists: True (ltv_report_b.json)
+saved contents: {
+  "goal": "Search for customer data, calculate the average lifetime value from the database, and write the output file.",
+  "average_lifetime_value": 8200.0,
+  "n_customers": 5
+}
+navigated tool failures: True
+auto-recovered: True
+final success: True
+
+=== OVERALL: PASS ===

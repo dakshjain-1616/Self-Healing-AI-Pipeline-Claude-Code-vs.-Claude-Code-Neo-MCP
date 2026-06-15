@@ -1,0 +1,5 @@
+{
+  "goal": "Search for customer data, calculate the average lifetime value from the database, and write the output file.",
+  "average_lifetime_value": 8200.0,
+  "n_customers": 5
+}

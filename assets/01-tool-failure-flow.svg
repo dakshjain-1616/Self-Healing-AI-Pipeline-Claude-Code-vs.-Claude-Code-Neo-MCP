@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 660" font-family="'Inter','Segoe UI',system-ui,-apple-system,sans-serif" role="img" aria-label="Anatomy of a tool failure: Claude Code blind retry versus Neo MCP structured recovery">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowI" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#818cf8"/>
+    </marker>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .title{font-size:30px;font-weight:800;fill:#0f172a}
+      .sub{font-size:15px;fill:#64748b}
+      .col{font-size:19px;font-weight:700}
+      .node{font-size:15px;font-weight:600;fill:#0f172a}
+      .cap{font-size:13px;fill:#64748b}
+      .tag{font-size:12px;font-weight:700;letter-spacing:.5px}
+    </style>
+  </defs>
+
+  <rect width="1060" height="660" fill="#f8fafc"/>
+  <text x="530" y="50" text-anchor="middle" class="title">Anatomy of a Tool Failure</text>
+  <text x="530" y="78" text-anchor="middle" class="sub">Blind repetition vs. understand → classify → repair → verify → record</text>
+
+  <!-- ===== LEFT: Claude Code ===== -->
+  <rect x="60" y="108" width="420" height="500" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="60" y="108" width="420" height="44" rx="16" fill="#fffbeb"/>
+  <rect x="60" y="136" width="420" height="16" fill="#fffbeb"/>
+  <text x="84" y="137" class="col" fill="#b45309">Claude Code</text>
+  <text x="456" y="134" text-anchor="end" class="tag" fill="#d97706">RETRY-ONLY</text>
+
+  <!-- left nodes -->
+  <g filter="url(#sh)">
+    <rect x="120" y="172" width="300" height="44" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+  </g>
+  <text x="270" y="199" text-anchor="middle" class="node" fill="#b91c1c">Tool fails</text>
+
+  <g filter="url(#sh)"><rect x="120" y="256" width="300" height="44" rx="10" fill="#fffbeb" stroke="#fde68a"/></g>
+  <text x="270" y="283" text-anchor="middle" class="node">Retry (same args)</text>
+
+  <g filter="url(#sh)"><rect x="120" y="340" width="300" height="44" rx="10" fill="#fffbeb" stroke="#fde68a"/></g>
+  <text x="270" y="367" text-anchor="middle" class="node">Retry (same args)</text>
+
+  <g filter="url(#sh)"><rect x="120" y="424" width="300" height="44" rx="10" fill="#fffbeb" stroke="#fde68a"/></g>
+  <text x="270" y="451" text-anchor="middle" class="node">Retry (same args)</text>
+
+  <g filter="url(#sh)"><rect x="120" y="508" width="300" height="44" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/></g>
+  <text x="270" y="535" text-anchor="middle" class="node" fill="#475569">Escalate</text>
+
+  <!-- left arrows -->
+  <line x1="270" y1="216" x2="270" y2="254" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="270" y1="300" x2="270" y2="338" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="270" y1="384" x2="270" y2="422" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="270" y1="468" x2="270" y2="506" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="270" y="590" text-anchor="middle" class="cap">Same call repeated — a bad argument never recovers.</text>
+
+  <!-- ===== RIGHT: Neo MCP ===== -->
+  <rect x="580" y="108" width="420" height="500" rx="16" fill="#ffffff" stroke="#c7d2fe"/>
+  <rect x="580" y="108" width="420" height="44" rx="16" fill="#eef2ff"/>
+  <rect x="580" y="136" width="420" height="16" fill="#eef2ff"/>
+  <text x="604" y="137" class="col" fill="#4338ca">Claude Code + Neo MCP</text>
+  <text x="976" y="134" text-anchor="end" class="tag" fill="#4f46e5">SELF-HEALING</text>
+
+  <g font-weight="600">
+  <g filter="url(#sh)"><rect x="620" y="166" width="340" height="38" rx="9" fill="#fef2f2" stroke="#fecaca"/></g>
+  <text x="790" y="190" text-anchor="middle" class="node" fill="#b91c1c">Tool fails</text>
+
+  <g filter="url(#sh)"><rect x="620" y="218" width="340" height="38" rx="9" fill="#eef2ff" stroke="#c7d2fe"/></g>
+  <text x="790" y="242" text-anchor="middle" class="node" fill="#3730a3">Classify failure</text>
+
+  <g filter="url(#sh)"><rect x="620" y="270" width="340" height="38" rx="9" fill="#fffbeb" stroke="#fde68a"/></g>
+  <text x="790" y="294" text-anchor="middle" class="node" fill="#92400e">Transient? &#8212; route accordingly</text>
+
+  <g filter="url(#sh)"><rect x="620" y="322" width="340" height="38" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/></g>
+  <text x="790" y="346" text-anchor="middle" class="node" fill="#047857">Repair arguments if possible</text>
+
+  <g filter="url(#sh)"><rect x="620" y="374" width="340" height="38" rx="9" fill="#eef2ff" stroke="#c7d2fe"/></g>
+  <text x="790" y="398" text-anchor="middle" class="node" fill="#3730a3">Retry with backoff + jitter</text>
+
+  <g filter="url(#sh)"><rect x="620" y="426" width="340" height="38" rx="9" fill="#ecfdf5" stroke="#a7f3d0"/></g>
+  <text x="790" y="450" text-anchor="middle" class="node" fill="#047857">Verify output</text>
+
+  <g filter="url(#sh)"><rect x="620" y="478" width="340" height="38" rx="9" fill="#eef2ff" stroke="#c7d2fe"/></g>
+  <text x="790" y="502" text-anchor="middle" class="node" fill="#3730a3">Record recovery path</text>
+
+  <g filter="url(#sh)"><rect x="620" y="530" width="340" height="38" rx="9" fill="#f1f5f9" stroke="#cbd5e1"/></g>
+  <text x="790" y="554" text-anchor="middle" class="node" fill="#475569">Escalate only if required</text>
+  </g>
+
+  <!-- right arrows -->
+  <line x1="790" y1="204" x2="790" y2="216" stroke="#818cf8" stroke-width="2" marker-end="url(#arrowI)"/>
+  <line x1="790" y1="256" x2="790" y2="268" stroke="#818cf8" stroke-width="2" marker-end="url(#arrowI)"/>
+  <line x1="790" y1="308" x2="790" y2="320" stroke="#818cf8" stroke-width="2" marker-end="url(#arrowI)"/>
+  <line x1="790" y1="360" x2="790" y2="372" stroke="#818cf8" stroke-width="2" marker-end="url(#arrowI)"/>
+  <line x1="790" y1="412" x2="790" y2="424" stroke="#818cf8" stroke-width="2" marker-end="url(#arrowI)"/>
+  <line x1="790" y1="464" x2="790" y2="476" stroke="#818cf8" stroke-width="2" marker-end="url(#arrowI)"/>
+  <line x1="790" y1="516" x2="790" y2="528" stroke="#818cf8" stroke-width="2" marker-end="url(#arrowI)"/>
+  <text x="790" y="592" text-anchor="middle" class="cap">Each failure is diagnosed, repaired, verified, and logged.</text>
+</svg>
